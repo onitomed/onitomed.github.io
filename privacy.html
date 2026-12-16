@@ -32,65 +32,81 @@
         <h1>Privacy Policy</h1>
         <p class="updated">Last updated: 16 December 2026</p>
 
-        <p>ONITO ("we", "us") runs the ONITO web app, where you store, view and share medical reports. This policy explains what we collect, why, who can see it, and the choices you have. Questions: <a href="mailto:onitomed@gmail.com">onitomed@gmail.com</a>.</p>
+        <p>ONITO operates the ONITO web app. You use the web app to keep, view and share medical reports. This policy tells you which data we collect. It tells you why we collect the data. It tells you who can see the data. It also tells you which choices you have.</p>
+        <p>If you have a question, send an email to <a href="mailto:onitomed@gmail.com">onitomed@gmail.com</a>.</p>
 
-        <h2>What we collect</h2>
+        <h2>Data that we collect</h2>
         <ul>
-            <li><b>Account details:</b> your name, email address and password. We store passwords only as a one-way hash (bcrypt), never as plain text.</li>
-            <li><b>Medical reports and profiles:</b> the PDF reports you upload, and the patient profiles you create or are given access to, such as a parent or child you manage.</li>
-            <li><b>Access records:</b> which accounts have access to which patient profiles, so we can show and enforce who can see what.</li>
-            <li><b>Password reset data:</b> when you ask to reset your password we store a hashed, single-use code that expires after 1 hour, and how many reset emails were sent that day.</li>
-            <li><b>Technical data:</b> your IP address and basic request details in server logs, and briefly in memory to limit repeated password reset requests.</li>
+            <li><b>Account data:</b> We collect your name, your email address and your password. We keep only a hash of your password. A hash is a one-way code. We do not keep your password as plain text.</li>
+            <li><b>Reports and profiles:</b> We keep the PDF reports that you upload. We also keep the patient profiles that you make or that other users share with you. A profile can be for you or for a person that you care for.</li>
+            <li><b>Access data:</b> We keep a list of the accounts that have access to each patient profile. We use this list to control who can see each profile.</li>
+            <li><b>Password reset data:</b> You can ask for a password reset. When you do this, we keep a hash of a one-time code. The code is valid for 1 hour. We also count the reset emails that we send to you each day.</li>
+            <li><b>Technical data:</b> Our server logs keep your IP address and basic data about each request. We also keep your IP address in memory for a short time. We use it to stop too many password reset requests.</li>
         </ul>
 
-        <h2>How we use it</h2>
+        <h2>How we use your data</h2>
         <ul>
-            <li>To run your account and keep it secure.</li>
-            <li>To store your reports and show them to you and the people you share them with.</li>
-            <li>To send service emails, such as password reset links.</li>
-            <li>To prevent abuse and fix problems.</li>
+            <li>We use your data to operate your account.</li>
+            <li>We use your data to keep your account safe.</li>
+            <li>We use your data to keep your reports and to show them to you.</li>
+            <li>We use your data to show your reports to the persons that you share them with.</li>
+            <li>We use your email address to send service emails, for example password reset links.</li>
+            <li>We use technical data to stop misuse and to repair problems.</li>
         </ul>
-        <p>We do not sell your data, show you ads, or use your medical reports for advertising.</p>
+        <p>We do not sell your data. We do not show you advertisements. We do not use your medical reports for advertisements.</p>
 
         <h2>Who can see your reports</h2>
         <ul>
-            <li><b>You,</b> and anyone you give access to.</li>
-            <li><b>Share links</b> let anyone who has the link view the reports, without logging in, for 30 days.</li>
-            <li><b>Invite links</b> let anyone who has the link view the reports for 48 hours, and let a logged-in user add themselves to the profile. People added this way can view and add reports until access is revoked.</li>
-            <li>You can see who has access to the profiles you own under Granted Access on your profile, and revoke it at any time.</li>
+            <li>You can see your reports.</li>
+            <li>The persons that you give access to can see your reports.</li>
+            <li>A share link lets a person see the reports without an account. The share link is valid for 30 days.</li>
+            <li>An invite link lets a person see the reports without an account. The invite link is valid for 48 hours.</li>
+            <li>A user with an account can also use an invite link to add the profile to their account. After that, the user can see and add reports. The user keeps this access until you remove it.</li>
+            <li>The Granted Access section of your profile shows who has access to your profiles. You can remove access at any time.</li>
         </ul>
-        <p>Treat these links like a password and send them only to people you trust.</p>
+        <p>Keep your links safe, as you keep a password safe. Send them only to persons that you trust.</p>
 
         <h2>Service providers</h2>
-        <p>We use a small number of providers to run ONITO. They process data only to provide their service to us:</p>
+        <p>We use a small number of service providers to operate ONITO. Each provider uses the data only to supply its service to us.</p>
         <ul>
             <li><b>Render</b> hosts the ONITO web app and its server.</li>
-            <li><b>Our database and file storage providers</b> store account data and your reports.</li>
-            <li><b>Google</b> sends our emails through the Gmail API, and serves the fonts our pages use.</li>
-            <li><b>GitHub Pages</b> hosts this website, and <b>cdnjs (Cloudflare)</b> serves its icons.</li>
+            <li><b>Our database and file storage providers</b> keep your account data and your reports.</li>
+            <li><b>Google</b> sends our emails through the Gmail API. Google also supplies the fonts on our pages.</li>
+            <li><b>GitHub Pages</b> hosts this website.</li>
+            <li><b>cdnjs (Cloudflare)</b> supplies the icons on this website.</li>
         </ul>
-        <p>We may also disclose data if the law requires it.</p>
+        <p>We can also give your data to an authority if the law tells us to do so.</p>
 
-        <h2>How we protect it</h2>
-        <p>Passwords are hashed. Logins, share links and invite links are signed and expire. Every request is checked against who currently has access, and changing your password signs out other sessions. No system is perfectly secure, so please use a strong password and keep it private.</p>
+        <h2>How we keep your data safe</h2>
+        <ul>
+            <li>We keep only a hash of each password.</li>
+            <li>Logins, share links and invite links have a digital signature. They become invalid after a set time.</li>
+            <li>The server checks who has access before each request.</li>
+            <li>When you change your password, the other sessions on your account end.</li>
+        </ul>
+        <p>No system is fully safe. Use a strong password. Do not tell your password to other persons.</p>
 
         <h2>Your browser</h2>
-        <p>We do not use cookies, analytics or ads. The web app keeps your login in your browser's session storage, which clears when you close the tab, and may keep a copy of your reports in your browser so they open faster. On a shared device, sign out and clear the site's data when you are done.</p>
+        <p>We do not use cookies. We do not use analytics. We do not show advertisements.</p>
+        <p>The web app keeps your login in the session storage of your browser. The browser deletes this data when you close the tab. The web app can also keep a copy of your reports in your browser. This copy makes the reports open faster.</p>
+        <p>If you use a shared device, sign out after you use ONITO. Then delete the site data in your browser.</p>
 
-        <h2>How long we keep it</h2>
-        <p>We keep your account and reports while your account is active. Ask us to delete your account or a patient profile and we will remove it, except where the law requires us to keep something. Revoked access ends immediately. Reset codes are removed once used or expired.</p>
+        <h2>How long we keep your data</h2>
+        <p>We keep your account and your reports while your account is active. You can ask us to delete your account. You can also ask us to delete a patient profile. We will then delete the data, unless the law tells us to keep it.</p>
+        <p>When you remove access from a person, the access stops immediately. We delete a reset code after you use it or after it expires.</p>
 
         <h2>Your rights</h2>
-        <p>You can ask to see, correct or delete your data, or withdraw consent, by emailing <a href="mailto:onitomed@gmail.com">onitomed@gmail.com</a>. Depending on where you live, laws such as India's Digital Personal Data Protection Act, 2023 may give you further rights, including raising a grievance with us. We will reply within a reasonable time.</p>
+        <p>You can ask to see your data. You can ask us to correct your data. You can ask us to delete your data. You can also withdraw your consent. To do one of these things, send an email to <a href="mailto:onitomed@gmail.com">onitomed@gmail.com</a>.</p>
+        <p>The law where you live can give you more rights. In India, the Digital Personal Data Protection Act, 2023 applies. You can also send a complaint to us. We will reply in a reasonable time.</p>
 
         <h2>Children</h2>
-        <p>Accounts are for adults. A parent or legal guardian may create and manage a profile for a child or other dependent, and is responsible for the data they add.</p>
+        <p>Accounts are for adults. A parent or a legal guardian can make a profile for a child or for another dependent. The parent or guardian is responsible for the data in that profile.</p>
 
-        <h2>Changes</h2>
-        <p>If we change this policy we will update the date above, and tell you in the app or by email if the change is significant.</p>
+        <h2>Changes to this policy</h2>
+        <p>We can change this policy. If we change it, we will change the date at the top of this page. If the change is important, we will tell you in the web app or by email.</p>
 
         <h2>Contact</h2>
-        <p>Email <a href="mailto:onitomed@gmail.com">onitomed@gmail.com</a> for any privacy question, request or grievance.</p>
+        <p>Send an email to <a href="mailto:onitomed@gmail.com">onitomed@gmail.com</a>. Use this address for questions, requests and complaints about your privacy.</p>
     </section>
 
     <footer>
