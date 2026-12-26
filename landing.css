@@ -432,6 +432,11 @@ main {
     text-wrap: pretty;
 }
 
+.ai .left {
+    margin-inline: 0;
+    text-align: left;
+}
+
 .audience + .wide {
     margin-top: 72px;
 }
