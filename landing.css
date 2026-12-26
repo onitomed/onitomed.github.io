@@ -320,7 +320,8 @@ main {
     gap: 40px;
 }
 
-.tools img {
+.tools img, .globe {
+    display: block;
     width: 100%;
     height: auto;
     aspect-ratio: 16 / 9;

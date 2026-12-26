@@ -74,7 +74,7 @@
                     <p>Autoimmune Treatment Planner for rheumatoid arthritis scans immune cells in an inflamed joint biopsy and suggests drug to precisely target them.</p>
                 </div>
                 <div>
-                    <img src="assets/tool-rxscout.webp" width="1320" height="742" loading="lazy" alt="RxScout searching the globe for a medicine">
+                    <canvas class="globe" role="img" aria-label="ONITO connects medicine manufacturers and patients around the world"></canvas>
                     <h3>RxScout</h3>
                     <p>Hard-to-find precision medicines found for you</p>
                 </div>
@@ -104,6 +104,7 @@
         </div>
     </footer>
 
+    <script src="assets/rx-globe.js"></script>
     <script>
         const seen = new IntersectionObserver((entries) => entries.filter((entry) => entry.isIntersecting).forEach(({ target }) => {
             target.classList.remove('waiting')
