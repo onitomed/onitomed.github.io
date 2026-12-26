@@ -298,7 +298,13 @@ main {
     background-color: var(--secondary-color);
 }
 
-.apart li::before {
+.apart {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 860px;
+    margin-inline: auto;
+}
+
+.apart li + li::before {
     display: none;
 }
 
@@ -306,26 +312,6 @@ main {
     width: 156px;
     height: 180px;
     border-color: var(--primary-color);
-}
-
-.days {
-    gap: 8px;
-}
-
-.days b {
-    width: 36px;
-    height: 36px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    background-color: var(--secondary-color);
-    font-size: 15px;
-}
-
-.days b:nth-last-child(-n+2) {
-    border: 3px solid var(--secondary-color);
-    background: none;
 }
 
 .together {
@@ -563,7 +549,7 @@ footer {
         padding-top: 48px;
     }
 
-    .hero, .flow, .tools {
+    .hero, .flow, .apart, .tools {
         grid-template-columns: minmax(0, 1fr);
         gap: 36px;
     }
