@@ -628,6 +628,388 @@ h2 + .tools {
     to { stroke-dasharray: none; }
 }
 
+/* Medical AI page */
+.pill-outline {
+    border: 2px solid var(--secondary-color);
+    background-color: transparent;
+    color: inherit;
+}
+
+button.pill {
+    cursor: pointer;
+}
+
+.pill-outline[aria-pressed=true] {
+    background-color: var(--secondary-color);
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.green, .blue {
+    fill: none;
+    stroke: var(--secondary-color);
+    stroke-width: 13;
+}
+
+.blue {
+    stroke: var(--primary-color);
+    stroke-width: 9;
+}
+
+.models, .wave {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.models .path {
+    fill: none;
+    stroke: #b9d3f6;
+}
+
+.orbit {
+    transform-origin: 210px 210px;
+    animation: orbit 40s linear infinite;
+}
+
+.o1 {
+    animation-duration: 65s;
+    animation-direction: reverse;
+}
+
+.o2 {
+    animation-duration: 95s;
+}
+
+.c0 {
+    fill: var(--primary-color);
+}
+
+.c1 {
+    fill: var(--secondary-color);
+}
+
+.c2 {
+    fill: var(--dark-color);
+}
+
+.hub {
+    fill: #f6f6f6;
+}
+
+.ripple {
+    fill: none;
+    stroke: var(--secondary-color);
+    stroke-width: 2;
+    transform-origin: 210px 210px;
+    animation: ripple 5s ease-out infinite;
+}
+
+.ripple.second {
+    animation-delay: 2.5s;
+}
+
+.chips rect {
+    fill: #fff;
+    stroke: #b3c2d4;
+}
+
+.chips text {
+    fill: var(--dark-color);
+    font-size: 18px;
+    text-anchor: middle;
+}
+
+@keyframes orbit {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes ripple {
+    from { transform: scale(1); opacity: 1; }
+    to { transform: scale(4.4); opacity: 0; }
+}
+
+.reverse {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+}
+
+/* One model reaching everyone, over and over */
+.wave > :not(.green, .blue) {
+    fill: #b9d3f6;
+    animation: reach 6s ease-out infinite backwards;
+}
+
+@keyframes reach {
+    0% { fill: #b9d3f6; }
+    6% { fill: var(--primary-color); }
+    16%, 70% { fill: var(--secondary-color); }
+    90%, 100% { fill: #b9d3f6; }
+}
+
+.stages, .audience, .chain {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 40px;
+    margin-top: 72px;
+    list-style: none;
+}
+
+.share {
+    height: 280px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.share > * {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.share span {
+    background-color: #b9d3f6;
+}
+
+.share b {
+    background-color: var(--primary-color);
+    color: #fff;
+    transform-origin: bottom;
+    transition: transform 900ms 200ms var(--ease-out);
+}
+
+.stages li.waiting b {
+    transform: scaleY(0);
+}
+
+.team {
+    margin-bottom: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.stages h3 + p, .audience h3 + p, .chain h3 + p {
+    margin-top: 8px;
+}
+
+.note-line {
+    margin-top: 36px;
+    font-size: 15px;
+}
+
+.choices {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin: 72px 0 96px;
+}
+
+.diagram {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 2fr) minmax(0, 6fr) minmax(0, 2fr) 112px minmax(0, 2fr) minmax(0, 7fr);
+    align-items: center;
+}
+
+.diagram > div {
+    position: relative;
+    height: 300px;
+}
+
+.diagram .team {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(100% + 12px);
+    margin: 0;
+    text-align: center;
+}
+
+.stack {
+    display: grid;
+    grid-template-rows: repeat(3, 1fr);
+    align-items: center;
+}
+
+.box {
+    min-height: 76px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border: 1px solid #b3c2d4;
+    background-color: #fff;
+    text-align: center;
+    font-size: 15px;
+}
+
+.first .box {
+    border-color: var(--primary-color);
+}
+
+.first b {
+    color: var(--primary-color);
+}
+
+.link svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.link .down {
+    display: none;
+}
+
+.link path {
+    fill: none;
+    stroke: var(--secondary-color);
+    stroke-width: 3;
+    stroke-dasharray: 8 6;
+    vector-effect: non-scaling-stroke;
+    animation: along 900ms linear infinite;
+}
+
+@keyframes along {
+    to { stroke-dashoffset: -14; }
+}
+
+.brain, .plan {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.brain {
+    text-align: center;
+}
+
+.logo-ring {
+    width: 72px;
+    height: 72px;
+    margin: 9px;
+    border: 8px solid var(--primary-color);
+    border-radius: 50%;
+    outline: 10px solid var(--secondary-color);
+}
+
+.brain h3 {
+    position: absolute;
+    top: calc(50% + 66px);
+    left: -40px;
+    right: -40px;
+    font-size: 18px;
+}
+
+.plan .box {
+    width: 100%;
+    min-height: 176px;
+    padding: 16px 20px;
+    border-color: var(--secondary-color);
+    border-width: 3px;
+    text-align: left;
+}
+
+.plan ul {
+    display: grid;
+    gap: 12px;
+    list-style: none;
+}
+
+/* From diagnosis to better health */
+.chain {
+    position: relative;
+    z-index: 0;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.chain::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: 53px;
+    left: 10%;
+    right: 10%;
+    height: 3px;
+    background-color: var(--secondary-color);
+}
+
+.chain::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: 45px;
+    left: 10%;
+    width: 38px;
+    height: 19px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--secondary-color) 50%, var(--primary-color) 50%);
+    transform: translateX(-50%);
+    animation: deliver 9s ease-in-out infinite;
+}
+
+@keyframes deliver {
+    0%, 4% { left: 10%; }
+    96%, 100% { left: 90%; }
+}
+
+.chain li {
+    text-align: center;
+}
+
+.chain svg {
+    width: 108px;
+    height: 108px;
+    margin-bottom: 20px;
+    padding: 24px;
+    border: 3px solid var(--secondary-color);
+    border-radius: 50%;
+    background-color: #f6f6f6;
+    fill: none;
+    stroke: var(--primary-color);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 700ms var(--ease-out), opacity 700ms var(--ease-out);
+}
+
+.chain li:last-child svg {
+    background-color: var(--secondary-color);
+    stroke: var(--dark-color);
+}
+
+.chain li.waiting svg {
+    transform: scale(0.8);
+    opacity: 0;
+}
+
+.chain p {
+    text-wrap: balance;
+}
+
+.audience li {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.audience .pill {
+    margin-top: auto;
+}
+
+.audience p {
+    padding-bottom: 28px;
+}
+
 /* Footer */
 footer {
     margin-top: 80px;
@@ -693,6 +1075,14 @@ footer {
         background-color: #0052bf;
     }
 
+    .pill-outline:hover {
+        background-color: rgba(126, 217, 88, 0.16);
+    }
+
+    .pill-outline[aria-pressed=true]:hover {
+        background-color: #6fcb48;
+    }
+
     nav a:hover {
         border-color: var(--secondary-color);
     }
@@ -714,6 +1104,14 @@ footer {
 }
 
 @media (max-width: 1100px) {
+    .stages, .audience {
+        gap: 24px;
+    }
+
+    .hero.reverse {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     body {
         padding: 0 40px;
     }
@@ -841,6 +1239,110 @@ footer {
         width: 24px;
     }
 
+    .hero.reverse, .audience, .chain {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .stages, .audience, .chain {
+        gap: 36px;
+        margin-top: 53px;
+    }
+
+    .stages {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 36px 20px;
+    }
+
+    .share {
+        height: 200px;
+    }
+
+    .choices {
+        margin: 53px 0 36px;
+    }
+
+    .choices .pill {
+        height: 44px;
+        padding: 0 16px;
+    }
+
+    .diagram {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .diagram > div, .diagram > .link {
+        height: auto;
+    }
+
+    .diagram .team {
+        position: static;
+        grid-column: 1 / -1;
+        margin-bottom: 12px;
+    }
+
+    .stack {
+        grid-template: auto / repeat(3, minmax(0, 1fr));
+        gap: 0 8px;
+        align-items: stretch;
+    }
+
+    .box {
+        padding: 10px 6px;
+    }
+
+    .diagram > .link {
+        height: 56px;
+        margin: 6px 0;
+    }
+
+    .link .across {
+        display: none;
+    }
+
+    .link .down {
+        display: block;
+    }
+
+    .brain h3 {
+        position: static;
+        margin-top: 14px;
+    }
+
+    .chain::before {
+        top: 54px;
+        bottom: 54px;
+        left: 52px;
+        right: auto;
+        width: 3px;
+        height: auto;
+    }
+
+    .chain::after {
+        display: none;
+    }
+
+    .chain li {
+        min-height: 108px;
+        display: grid;
+        grid-template-columns: 108px minmax(0, 1fr);
+        grid-template-rows: 1fr 1fr;
+        gap: 0 20px;
+        text-align: left;
+    }
+
+    .chain svg {
+        grid-row: 1 / 3;
+        margin: 0;
+    }
+
+    .chain h3 {
+        align-self: end;
+    }
+
+    .audience .pill, .buttons .pill {
+        width: 100%;
+    }
+
     .legal span {
         order: 1;
         flex-basis: 100%;
@@ -861,12 +1363,21 @@ footer {
         display: none;
     }
 
-    .trace, .join, .ring {
+    .trace, .join, .ring, .orbit, .ripple, .link path, .chain::after {
         animation: none;
     }
 
     .rows {
         display: none;
+    }
+
+    .wave > :not(.green, .blue) {
+        animation: none;
+        fill: var(--secondary-color);
+    }
+
+    .share b, .chain svg {
+        transition: none;
     }
 
     .pill:active {

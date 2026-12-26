@@ -3,7 +3,7 @@ const seen = new IntersectionObserver((entries) => entries.filter((entry) => ent
     target.classList.remove('waiting')
     seen.unobserve(target)
 }), { threshold: 0.3 })
-document.querySelectorAll('.flow li').forEach((step) => {
+document.querySelectorAll('.flow li, .stages li, .chain li').forEach((step) => {
     step.classList.add('waiting')
     seen.observe(step)
 })
