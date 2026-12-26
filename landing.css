@@ -426,11 +426,10 @@ main {
     }
 }
 
-/* On laptops, long lines may use some of the page margin */
-@media (min-width: 1240px) and (max-width: 1439px) {
-    .wide.full {
-        margin-inline: -45px;
-    }
+/* All centered text on the medical AI page has the same width */
+.ai .wide {
+    max-width: 1000px;
+    text-wrap: pretty;
 }
 
 .waiting .papers .paper {
