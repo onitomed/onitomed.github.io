@@ -298,6 +298,73 @@ main {
     background-color: var(--secondary-color);
 }
 
+.apart li::before {
+    display: none;
+}
+
+.note {
+    width: 156px;
+    height: 180px;
+    border-color: var(--primary-color);
+}
+
+.days {
+    gap: 8px;
+}
+
+.days b {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: var(--secondary-color);
+    font-size: 15px;
+}
+
+.days b:nth-last-child(-n+2) {
+    border: 3px solid var(--secondary-color);
+    background: none;
+}
+
+.together {
+    position: relative;
+    z-index: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1000px;
+    margin: 90px auto 72px;
+}
+
+.together::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    left: 40px;
+    right: 40px;
+    height: 2px;
+    background-color: var(--secondary-color);
+}
+
+.together > b {
+    width: 100px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid var(--secondary-color);
+    border-radius: 50%;
+    background-color: #f6f6f6;
+    font-size: 15px;
+}
+
+.wide {
+    max-width: 720px;
+    margin: 36px auto 0;
+}
+
 .waiting .papers .paper {
     transform: none;
     opacity: 0;
@@ -533,6 +600,22 @@ footer {
 
     .people b + b::before {
         width: 24px;
+    }
+
+    .together {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 36px;
+        margin: 72px auto 53px;
+    }
+
+    .together::before {
+        display: none;
+    }
+
+    .together .record {
+        order: -1;
+        margin: 0 25%;
     }
 
     .legal span {

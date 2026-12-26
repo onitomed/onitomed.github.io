@@ -13,8 +13,8 @@
         <a href="index.html"><img class="logo" src="assets/logo.png" alt="ONITO"></a>
         <nav>
             <a class="selected" href="index.html" aria-current="page">patients</a>
-            <a href="healthcare.html">platform</a>
-            <a href="research.html">medical AI</a>
+            <a href="platform.html">platform</a>
+            <a href="medical-ai.html">medical AI</a>
         </nav>
         <a class="pill" href="https://onitomed.onrender.com/">LOG IN</a>
     </header>
@@ -105,15 +105,6 @@
     </footer>
 
     <script src="assets/rx-globe.js"></script>
-    <script>
-        const seen = new IntersectionObserver((entries) => entries.filter((entry) => entry.isIntersecting).forEach(({ target }) => {
-            target.classList.remove('waiting')
-            seen.unobserve(target)
-        }), { threshold: 0.3 })
-        document.querySelectorAll('.flow li').forEach((step) => {
-            step.classList.add('waiting')
-            seen.observe(step)
-        })
-    </script>
+    <script src="landing.js"></script>
 </body>
 </html>
