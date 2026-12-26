@@ -303,18 +303,19 @@ main {
     background-color: var(--secondary-color);
 }
 
-/* Each caption is as wide as its text, so it stays under its drawing */
-.sharing p {
+/* Heading and caption share a left edge, in a block as wide as the text so it stays under its drawing */
+.sharing h3, .sharing p {
     max-width: 316px;
+    margin-inline: auto;
     text-align: left;
 }
 
-.sharing li:nth-child(2) p {
+.sharing li:nth-child(2) > :not(.art) {
     max-width: 200px;
 }
 
-.sharing li:nth-child(3) p {
-    max-width: 228px;
+.sharing li:nth-child(3) > :not(.art) {
+    max-width: 292px;
 }
 
 .decades .paper {
@@ -663,7 +664,7 @@ footer {
 }
 
 @media (min-width: 769px) and (max-width: 1180px) {
-    .sharing li:first-child p {
+    .sharing li:first-child > :not(.art) {
         max-width: 240px;
     }
 }
@@ -777,6 +778,10 @@ footer {
 
     .screen {
         margin-top: 100px;
+    }
+
+    .sharing li:nth-child(3) > :not(.art) {
+        max-width: 230px;
     }
 
     .later {
