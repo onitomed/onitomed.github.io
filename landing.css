@@ -1372,6 +1372,10 @@ footer {
         text-wrap: pretty;
     }
 
+    .ai .center-mobile {
+        text-align: center;
+    }
+
     .plan .box {
         min-height: 0;
     }
