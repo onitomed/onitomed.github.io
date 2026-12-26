@@ -432,6 +432,10 @@ main {
     text-wrap: pretty;
 }
 
+.audience + .wide {
+    margin-top: 72px;
+}
+
 .waiting .papers .paper {
     transform: none;
     opacity: 0;
@@ -1323,7 +1327,7 @@ footer {
         display: none;
     }
 
-    .flow, .screen, .tools, h2 + .tools, .gap, .audience, .chain, .contact {
+    .flow, .screen, .tools, h2 + .tools, .gap, .audience, .audience + .wide, .chain, .contact {
         margin-top: 36px;
     }
 
