@@ -481,6 +481,10 @@ main {
     gap: 72px 40px;
 }
 
+h2 + .tools {
+    margin-top: 90px;
+}
+
 .tools img, .globe, .sketch {
     display: block;
     width: 100%;
@@ -848,7 +852,7 @@ footer {
         gap: 53px;
     }
 
-    .screen {
+    .screen, h2 + .tools {
         margin-top: 100px;
     }
 
