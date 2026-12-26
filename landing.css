@@ -584,6 +584,78 @@ main {
     text-wrap: balance;
 }
 
+/* The same animation as Collection Initiated in the ONITO web app */
+.mark {
+    width: min(100%, 400px);
+    margin: 36px auto;
+}
+
+.mark svg {
+    display: block;
+    width: 100%;
+    overflow-x: clip;
+    overflow-y: visible;
+}
+
+.rows, .rows > * {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.rows > * {
+    animation: settle 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.rows .dark {
+    fill: var(--dark-color);
+}
+
+.rows .primary {
+    fill: var(--primary-color);
+}
+
+.rows .secondary {
+    fill: var(--secondary-color);
+}
+
+.rows .pale {
+    fill: #b9d3f6;
+}
+
+.rows {
+    animation: fold 0.8s 2.3s cubic-bezier(0.5, 0, 0.7, 1) both;
+}
+
+.ring {
+    fill: none;
+    animation: ring 1.3s 2.6s ease-out both;
+}
+
+.ring.green {
+    stroke: var(--secondary-color);
+}
+
+.ring.blue {
+    stroke: var(--primary-color);
+    animation-delay: 3.2s;
+}
+
+@keyframes settle {
+    from { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #b3c2d4; }
+    60% { fill: #b3c2d4; }
+    to { transform: none; }
+}
+
+@keyframes fold {
+    to { opacity: 0; transform: scale(0.25); }
+}
+
+@keyframes ring {
+    from { stroke-dasharray: 0 100; }
+    99% { stroke-dasharray: 100 0; }
+    to { stroke-dasharray: none; }
+}
+
 /* Footer */
 footer {
     margin-top: 80px;
@@ -833,8 +905,12 @@ footer {
         display: none;
     }
 
-    .trace, .join {
+    .trace, .join, .ring {
         animation: none;
+    }
+
+    .rows {
+        display: none;
     }
 
     .pill:active {

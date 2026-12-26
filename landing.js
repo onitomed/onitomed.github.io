@@ -7,3 +7,16 @@ document.querySelectorAll('.flow li').forEach((step) => {
     step.classList.add('waiting')
     seen.observe(step)
 })
+
+// Plays again every 7 seconds while it is on screen
+const mark = document.querySelector('.mark')
+if (mark) {
+    let timer
+    const play = () => mark.replaceChildren(mark.firstElementChild.cloneNode(true))
+    new IntersectionObserver(([entry]) => {
+        clearInterval(timer)
+        if (!entry.isIntersecting) return
+        play()
+        timer = setInterval(play, 7000)
+    }, { threshold: 0.5 }).observe(mark)
+}
