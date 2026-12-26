@@ -307,11 +307,11 @@ main {
     flex-shrink: 0;
     width: 92px;
     height: 124px;
-    padding: 12px 10px;
+    padding: 12px 7px;
 }
 
 .decades .paper + .paper {
-    margin-left: -48px;
+    margin-left: -46px;
 }
 
 .decades .paper:nth-child(1) { transform: translateY(28px); }
