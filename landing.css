@@ -414,23 +414,16 @@ main {
     text-anchor: middle;
 }
 
+/* Centered text uses the full width, in rows of even length */
 .wide {
-    max-width: 720px;
     margin: 36px auto 0;
 }
 
-.wide.full {
-    max-width: none;
-}
-
+/* Text a little too long for one row fills the first one */
 @media (min-width: 769px) {
     .wide.full {
         text-wrap: pretty;
     }
-}
-
-.wide.full.even {
-    text-wrap: balance;
 }
 
 /* On laptops, long lines may use some of the page margin */
