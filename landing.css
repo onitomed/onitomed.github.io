@@ -105,6 +105,11 @@ nav a.selected {
     transform: scale(0.97);
 }
 
+.pill-blue {
+    background-color: var(--primary-color);
+    color: #fff;
+}
+
 header .pill {
     justify-self: end;
 }
@@ -399,6 +404,10 @@ footer {
 @media (hover: hover) {
     .pill:hover {
         background-color: #6fcb48;
+    }
+
+    .pill-blue:hover {
+        background-color: #0052bf;
     }
 
     nav a:hover {
