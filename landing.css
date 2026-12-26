@@ -429,6 +429,10 @@ main {
     }
 }
 
+.wide.full.even {
+    text-wrap: balance;
+}
+
 /* On laptops, long lines may use some of the page margin */
 @media (min-width: 1240px) and (max-width: 1439px) {
     .wide.full {
