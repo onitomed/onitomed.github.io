@@ -867,19 +867,6 @@ button.pill {
     100% { opacity: 0; }
 }
 
-.ways {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 40px;
-    margin-top: 72px;
-    list-style: none;
-    text-align: center;
-}
-
-.ways p {
-    text-wrap: balance;
-}
-
 .team {
     margin-bottom: 8px;
     font-size: 15px;
@@ -887,7 +874,7 @@ button.pill {
     color: var(--primary-color);
 }
 
-.ways h3 + p, .audience h3 + p {
+.audience h3 + p {
     margin-top: 8px;
 }
 
@@ -1337,7 +1324,7 @@ footer {
         display: none;
     }
 
-    .flow, .screen, .tools, h2 + .tools, .gap, .ways, .audience, .chain, .contact {
+    .flow, .screen, .tools, h2 + .tools, .gap, .audience, .chain, .contact {
         margin-top: 36px;
     }
 
@@ -1403,12 +1390,8 @@ footer {
         grid-template-columns: minmax(0, 1fr);
     }
 
-    .ways, .audience, .chain {
+    .audience, .chain {
         gap: 36px;
-    }
-
-    .ways {
-        grid-template-columns: minmax(0, 1fr);
     }
 
     .gap {
