@@ -337,6 +337,7 @@ main {
 
 .center {
     text-align: center;
+    text-wrap: balance;
 }
 
 /* Footer */
