@@ -999,65 +999,17 @@ button.pill {
 
 .chain li:last-child svg {
     background-color: var(--secondary-color);
-    stroke: var(--dark-color);
 }
 
-/* The pill arrives, and better health lights up */
-.chain li:last-child {
-    position: relative;
-}
-
+/* Better health turns green when the pill arrives */
 .chain li:last-child svg {
     animation: arrive 9s linear infinite;
 }
 
-.chain li:last-child::before {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    top: 0;
-    left: 50%;
-    width: 108px;
-    height: 108px;
-    margin-left: -54px;
-    border: 3px solid var(--secondary-color);
-    border-radius: 50%;
-    opacity: 0;
-    animation: cheer 9s ease-out infinite;
-}
-
-.calm {
-    opacity: 0;
-    animation: calm 9s linear infinite;
-}
-
-.joy {
-    animation: joy 9s linear infinite;
-}
-
 @keyframes arrive {
-    0%, 64% { background-color: #f6f6f6; stroke: var(--primary-color); scale: 1; }
-    68% { background-color: var(--secondary-color); stroke: var(--dark-color); scale: 1.14; }
-    73%, 95% { background-color: var(--secondary-color); stroke: var(--dark-color); scale: 1; }
-    100% { background-color: #f6f6f6; stroke: var(--primary-color); scale: 1; }
-}
-
-@keyframes cheer {
-    0%, 66% { transform: scale(1); opacity: 0; }
-    67% { opacity: 1; }
-    86%, 100% { transform: scale(1.7); opacity: 0; }
-}
-
-@keyframes calm {
-    0%, 64% { opacity: 1; }
-    67%, 95% { opacity: 0; }
-    100% { opacity: 1; }
-}
-
-@keyframes joy {
-    0%, 64% { opacity: 0; }
-    67%, 95% { opacity: 1; }
-    100% { opacity: 0; }
+    0%, 64% { background-color: #f6f6f6; }
+    68%, 95% { background-color: var(--secondary-color); }
+    100% { background-color: #f6f6f6; }
 }
 
 .chain li.waiting svg {
@@ -1395,11 +1347,6 @@ footer {
         animation-name: deliver-down;
     }
 
-    .chain li:last-child::before {
-        left: 0;
-        margin-left: 0;
-    }
-
     .chain li {
         min-height: 108px;
         display: grid;
@@ -1437,7 +1384,7 @@ footer {
         display: none;
     }
 
-    .trace, .join, .ring, .orbit, .ripple, .link path, .chain::after, .chain li:last-child svg, .chain li:last-child::before, .calm, .joy {
+    .trace, .join, .ring, .orbit, .ripple, .link path, .chain::after, .chain li:last-child svg {
         animation: none;
     }
 
