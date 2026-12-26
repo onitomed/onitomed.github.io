@@ -451,6 +451,10 @@ main {
     margin: 36px auto 0;
 }
 
+.wide.full {
+    max-width: none;
+}
+
 .waiting .papers .paper {
     transform: none;
     opacity: 0;
