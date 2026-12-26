@@ -183,6 +183,7 @@ main {
 .flow p {
     max-width: 340px;
     margin: 8px auto 0;
+    text-wrap: balance;
 }
 
 .art {
@@ -334,7 +335,7 @@ main {
     margin-top: 8px;
 }
 
-.also {
+.center {
     text-align: center;
 }
 
