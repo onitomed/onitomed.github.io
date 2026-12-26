@@ -303,6 +303,20 @@ main {
     background-color: var(--secondary-color);
 }
 
+/* Each caption is as wide as its text, so it stays under its drawing */
+.sharing p {
+    max-width: 316px;
+    text-align: left;
+}
+
+.sharing li:nth-child(2) p {
+    max-width: 200px;
+}
+
+.sharing li:nth-child(3) p {
+    max-width: 228px;
+}
+
 .decades .paper {
     flex-shrink: 0;
     width: 92px;
@@ -555,6 +569,12 @@ footer {
 
     .icons a:hover {
         opacity: 0.7;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1180px) {
+    .sharing li:first-child p {
+        max-width: 240px;
     }
 }
 
