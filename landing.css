@@ -478,7 +478,7 @@ main {
 }
 
 .tools {
-    gap: 40px;
+    gap: 72px 40px;
 }
 
 .tools img, .globe, .sketch {
@@ -498,10 +498,6 @@ main {
     font-size: 15px;
     font-weight: 700;
     color: var(--primary-color);
-}
-
-.later {
-    margin-top: 104px;
 }
 
 .contact {
@@ -788,9 +784,6 @@ footer {
         max-width: 230px;
     }
 
-    .later {
-        margin-top: 72px;
-    }
 
     .papers .paper {
         margin: 0 -14px;
