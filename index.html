@@ -12,15 +12,15 @@
     <header>
         <a href="index.html"><img class="logo" src="assets/logo.png" alt="ONITO"></a>
         <nav>
-            <a class="selected" href="#patients">patients</a>
-            <a href="#platform">platform</a>
-            <a href="#medical-ai">medical AI</a>
+            <a class="selected" href="index.html" aria-current="page">patients</a>
+            <a href="healthcare.html">platform</a>
+            <a href="research.html">medical AI</a>
         </nav>
         <a class="pill" href="https://onitomed.onrender.com/">LOG IN</a>
     </header>
 
     <main>
-        <section class="hero" id="patients">
+        <section class="hero">
             <div>
                 <h1>All medical reports in one place</h1>
                 <p>A personal health record for you and your family. Upload once, open anywhere, share with a link.</p>
@@ -60,18 +60,23 @@
             </ul>
         </section>
 
-        <section id="platform">
+        <section>
             <h2 class="center">Your complete medical record on mobile, iPad and desktop</h2>
             <img class="screen" src="assets/app-reports.webp" width="2000" height="1194" loading="lazy" alt="A medical record open in ONITO on a computer">
         </section>
 
-        <section id="medical-ai">
+        <section>
             <h2 class="center">Medical AI tools</h2>
             <div class="tools">
                 <div>
                     <img src="assets/tool-aitp.webp" width="1320" height="742" loading="lazy" alt="AITP showing the cell types and recommended drug for an example patient">
                     <h3>AITP</h3>
                     <p>Autoimmune Treatment Planner for rheumatoid arthritis scans immune cells in an inflamed joint biopsy and suggests drug to precisely target them.</p>
+                </div>
+                <div>
+                    <img src="assets/tool-rxscout.webp" width="1320" height="742" loading="lazy" alt="RxScout searching the globe for a medicine">
+                    <h3>RxScout</h3>
+                    <p>Hard-to-find precision medicines found for you</p>
                 </div>
                 <div>
                     <img src="assets/tool-onco.webp" width="1320" height="742" loading="lazy" alt="The OnCo home page">
@@ -100,16 +105,6 @@
     </footer>
 
     <script>
-        const links = [...document.querySelectorAll('nav a')]
-        const sections = links.map((link) => document.querySelector(link.hash))
-        const mark = () => {
-            const end = innerHeight + scrollY >= document.body.scrollHeight - 2
-            const current = end ? sections.length - 1 : sections.findLastIndex((section) => section.getBoundingClientRect().top < innerHeight / 2)
-            links.forEach((link, i) => link.classList.toggle('selected', i == Math.max(current, 0)))
-        }
-        addEventListener('scroll', mark, { passive: true })
-        mark()
-
         const seen = new IntersectionObserver((entries) => entries.filter((entry) => entry.isIntersecting).forEach(({ target }) => {
             target.classList.remove('waiting')
             seen.unobserve(target)

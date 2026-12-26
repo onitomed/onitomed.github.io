@@ -7,14 +7,6 @@
     --ease-out: cubic-bezier(0.2, 0, 0, 1);
 }
 
-html {
-    scroll-behavior: smooth;
-}
-
-section {
-    scroll-margin-top: 36px;
-}
-
 * {
     box-sizing: border-box;
     margin: 0;
@@ -123,7 +115,6 @@ main {
 }
 
 .hero {
-    scroll-margin-top: 200px;
     display: grid;
     grid-template-columns: minmax(0, 1fr) 420px;
     gap: 80px;
@@ -161,6 +152,7 @@ main {
 .flow {
     position: relative;
     z-index: 0;
+    margin-top: 72px;
 }
 
 .flow li + li::before {
@@ -319,13 +311,12 @@ main {
 .screen {
     width: 100%;
     height: auto;
-    margin-top: 36px;
+    margin-top: 90px;
     border: 1px solid var(--primary-color);
     border-radius: 8px;
 }
 
 .tools {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 40px;
 }
 
@@ -527,6 +518,10 @@ footer {
         gap: 53px;
     }
 
+    .screen {
+        margin-top: 100px;
+    }
+
     .papers .paper {
         margin: 0 -14px;
     }
@@ -551,10 +546,6 @@ footer {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-
     .pill, .flow li + li::before, .paper, .people b {
         transition: none;
     }
