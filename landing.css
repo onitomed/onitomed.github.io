@@ -760,7 +760,7 @@ button.pill {
     90%, 100% { fill: #b9d3f6; }
 }
 
-.stages, .audience, .chain {
+.audience, .chain {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 40px;
@@ -768,34 +768,116 @@ button.pill {
     list-style: none;
 }
 
-.share {
-    height: 280px;
-    margin-bottom: 20px;
-    display: flex;
-    flex-direction: column;
+/* Care needed outgrows healthcare workers, and medical AI fills the gap */
+.gap {
+    position: relative;
+    height: 340px;
+    margin-top: 72px;
 }
 
-.share > * {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 15px;
+.gap svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.workers {
+    fill: #b9d3f6;
+}
+
+.fill {
+    fill: var(--secondary-color);
+}
+
+.need {
+    fill: none;
+    stroke: var(--dark-color);
+    stroke-width: 3px;
+    vector-effect: non-scaling-stroke;
+}
+
+.gap span {
+    position: absolute;
+    right: 24px;
+    font-size: 18px;
     font-weight: 600;
 }
 
-.share span {
-    background-color: #b9d3f6;
+.gap .need-label {
+    top: 18%;
+    right: 34%;
 }
 
-.share b {
-    background-color: var(--primary-color);
-    color: #fff;
-    transform-origin: bottom;
-    transition: transform 900ms 200ms var(--ease-out);
+.gap .short-label, .gap .fill-label {
+    top: 36%;
 }
 
-.stages li.waiting b {
-    transform: scaleY(0);
+.gap .short-label {
+    opacity: 0;
+}
+
+.gap .workers-label {
+    bottom: 12%;
+}
+
+.need, .need-label {
+    animation: grow 12s linear infinite;
+}
+
+.fill {
+    animation: fill-gap 12s ease-in-out infinite;
+}
+
+.short-label {
+    animation: shortage 12s linear infinite;
+}
+
+.fill-label {
+    animation: filled 12s linear infinite;
+}
+
+.gap.waiting * {
+    animation: none;
+}
+
+.gap.waiting :is(.need, .fill, .need-label, .fill-label) {
+    opacity: 0;
+}
+
+@keyframes grow {
+    0% { clip-path: inset(-10px 100% -10px 0); }
+    15%, 100% { clip-path: inset(-10px -10px -10px 0); }
+}
+
+@keyframes shortage {
+    0%, 15% { opacity: 0; }
+    19%, 36% { opacity: 1; }
+    40%, 100% { opacity: 0; }
+}
+
+@keyframes fill-gap {
+    0%, 32% { clip-path: inset(0 100% 0 0); opacity: 1; }
+    55%, 96% { clip-path: inset(0); opacity: 1; }
+    100% { clip-path: inset(0); opacity: 0; }
+}
+
+@keyframes filled {
+    0%, 51% { opacity: 0; }
+    55%, 96% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+.ways {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px;
+    margin-top: 72px;
+    list-style: none;
+    text-align: center;
+}
+
+.ways p {
+    text-wrap: balance;
 }
 
 .team {
@@ -805,13 +887,17 @@ button.pill {
     color: var(--primary-color);
 }
 
-.stages h3 + p, .audience h3 + p {
+.ways h3 + p, .audience h3 + p {
     margin-top: 8px;
 }
 
 .note-line {
     margin-top: 36px;
     font-size: 15px;
+}
+
+.note-line a {
+    color: var(--primary-color);
 }
 
 .choices {
@@ -1125,7 +1211,7 @@ footer {
 }
 
 @media (max-width: 1100px) {
-    .stages, .audience {
+    .audience {
         gap: 24px;
     }
 
@@ -1251,7 +1337,7 @@ footer {
         display: none;
     }
 
-    .flow, .screen, .tools, h2 + .tools, .stages, .audience, .chain, .contact {
+    .flow, .screen, .tools, h2 + .tools, .gap, .ways, .audience, .chain, .contact {
         margin-top: 36px;
     }
 
@@ -1317,17 +1403,29 @@ footer {
         grid-template-columns: minmax(0, 1fr);
     }
 
-    .stages, .audience, .chain {
+    .ways, .audience, .chain {
         gap: 36px;
     }
 
-    .stages {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 36px 20px;
+    .ways {
+        grid-template-columns: minmax(0, 1fr);
     }
 
-    .share {
-        height: 200px;
+    .gap {
+        height: 260px;
+    }
+
+    .gap span {
+        right: 14px;
+        font-size: 15px;
+    }
+
+    .gap .short-label, .gap .fill-label {
+        top: 46%;
+    }
+
+    .gap .workers-label {
+        bottom: 7%;
     }
 
     .choices {
@@ -1442,7 +1540,7 @@ footer {
         display: none;
     }
 
-    .trace, .join, .ring, .orbit, .ripple, .link path, .chain::after, .chain li:last-child svg {
+    .trace, .join, .ring, .orbit, .ripple, .link path, .chain::after, .chain li:last-child svg, .gap * {
         animation: none;
     }
 
@@ -1455,7 +1553,7 @@ footer {
         fill: var(--secondary-color);
     }
 
-    .share b, .chain svg {
+    .chain svg {
         transition: none;
     }
 
