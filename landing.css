@@ -476,7 +476,7 @@ main {
     gap: 40px;
 }
 
-.tools img, .globe {
+.tools img, .globe, .sketch {
     display: block;
     width: 100%;
     height: auto;
@@ -486,6 +486,96 @@ main {
 
 .tools p {
     margin-top: 8px;
+}
+
+.tools .team {
+    margin: 0 0 8px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.later {
+    margin-top: 104px;
+}
+
+.contact {
+    display: flex;
+    width: fit-content;
+    margin: 72px auto 0;
+}
+
+.sketch {
+    fill: none;
+    stroke: var(--primary-color);
+    stroke-width: 2;
+    stroke-linejoin: round;
+}
+
+.sheet {
+    fill: #fff;
+    stroke: #b3c2d4;
+}
+
+.squares {
+    stroke: #b9d3f6;
+    stroke-width: 1;
+}
+
+.trace {
+    stroke-width: 3;
+    stroke-dasharray: 100;
+    animation: trace 5s linear infinite;
+}
+
+@keyframes trace {
+    from { stroke-dashoffset: 100; }
+    60%, to { stroke-dashoffset: 0; }
+}
+
+.real, .say {
+    fill: #fff;
+}
+
+.copy {
+    stroke: var(--secondary-color);
+    stroke-width: 3;
+    stroke-dasharray: 6 5;
+}
+
+.join {
+    stroke: var(--secondary-color);
+    stroke-dasharray: 4 6;
+    animation: join 1s linear infinite;
+}
+
+@keyframes join {
+    to { stroke-dashoffset: -10; }
+}
+
+.organs {
+    fill: var(--primary-color);
+    stroke: none;
+}
+
+.organs circle:nth-child(n + 4) {
+    fill: var(--secondary-color);
+}
+
+.reply {
+    fill: var(--secondary-color);
+    stroke: var(--secondary-color);
+}
+
+.talk text {
+    fill: var(--primary-color);
+    stroke: none;
+    font: 32px "Poppins", sans-serif;
+    text-anchor: middle;
+}
+
+.talk .other {
+    fill: var(--dark-color);
 }
 
 .center {
@@ -689,6 +779,10 @@ footer {
         margin-top: 100px;
     }
 
+    .later {
+        margin-top: 72px;
+    }
+
     .papers .paper {
         margin: 0 -14px;
     }
@@ -735,6 +829,10 @@ footer {
 
     .pulse {
         display: none;
+    }
+
+    .trace, .join {
+        animation: none;
     }
 
     .pill:active {
