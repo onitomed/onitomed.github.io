@@ -974,7 +974,7 @@ button.pill {
 
 @keyframes deliver-down {
     0%, 4% { top: 54px; }
-    82%, 100% { top: calc(100% - 54px); }
+    82%, 100% { top: calc(100% - 98px); }
 }
 
 .chain li {
@@ -1172,6 +1172,7 @@ footer {
     }
 }
 
+/* On phones: 20px for what belongs together, 36px between elements, 72px between sections */
 @media (max-width: 768px) {
     body {
         padding: 0 20px;
@@ -1212,8 +1213,8 @@ footer {
     }
 
     main {
-        gap: 53px;
-        padding-top: 48px;
+        gap: 72px;
+        padding-top: 36px;
     }
 
     .hero, .split, .flow, .tools {
@@ -1221,8 +1222,23 @@ footer {
         gap: 36px;
     }
 
-    .hero .pill {
+    .hero div {
+        gap: 20px;
+    }
+
+    .hero div > .pill, .hero .buttons {
         width: 100%;
+        margin-top: 16px;
+    }
+
+    .hero.reverse div {
+        order: -1;
+        align-items: center;
+        text-align: center;
+    }
+
+    h2 + .wide {
+        margin-top: 20px;
     }
 
     .phone {
@@ -1235,12 +1251,49 @@ footer {
         display: none;
     }
 
-    .flow {
-        gap: 53px;
+    .flow, .screen, .tools, h2 + .tools, .stages, .audience, .chain, .contact {
+        margin-top: 36px;
     }
 
-    .screen, h2 + .tools {
-        margin-top: 100px;
+    .hero .screen {
+        margin-top: 0;
+    }
+
+    /* Drawings take only the height they need */
+    .art {
+        height: auto;
+    }
+
+    .papers {
+        padding: 24px 0 26px;
+    }
+
+    .decades {
+        padding: 28px 0;
+    }
+
+    .art .record {
+        margin-bottom: 14px;
+    }
+
+    .world {
+        margin: -14px 0;
+    }
+
+    .mark {
+        margin: 0 auto;
+    }
+
+    .mark + .wide {
+        margin-top: 0;
+    }
+
+    .wide, .hero p {
+        text-wrap: pretty;
+    }
+
+    .plan .box {
+        min-height: 0;
     }
 
     .sharing li:nth-child(3) > :not(.art) {
@@ -1266,7 +1319,6 @@ footer {
 
     .stages, .audience, .chain {
         gap: 36px;
-        margin-top: 53px;
     }
 
     .stages {
@@ -1279,7 +1331,7 @@ footer {
     }
 
     .choices {
-        margin: 53px 0 36px;
+        margin: 36px 0;
     }
 
     .choices .pill {
@@ -1329,17 +1381,19 @@ footer {
         margin-top: 14px;
     }
 
+    /* One centered column. The labels cover the line behind them. */
     .chain::before {
         top: 54px;
-        bottom: 54px;
-        left: 52px;
+        bottom: 98px;
+        left: 50%;
         right: auto;
         width: 3px;
         height: auto;
+        transform: translateX(-50%);
     }
 
     .chain::after {
-        left: 53.5px;
+        left: 50%;
         width: 19px;
         height: 38px;
         background: linear-gradient(var(--primary-color) 50%, var(--secondary-color) 50%);
@@ -1348,16 +1402,20 @@ footer {
     }
 
     .chain li {
-        min-height: 108px;
-        display: grid;
-        grid-template-columns: 108px minmax(0, 1fr);
-        align-items: center;
-        gap: 0 20px;
-        text-align: left;
+        height: 152px;
     }
 
     .chain svg {
-        margin: 0;
+        display: block;
+        margin: 0 auto;
+    }
+
+    .chain h3 {
+        width: fit-content;
+        margin: 0 auto;
+        padding: 12px 12px 0;
+        background-color: #f6f6f6;
+        line-height: 32px;
     }
 
     .audience .pill, .buttons .pill {
@@ -1371,7 +1429,7 @@ footer {
     }
 
     footer {
-        margin-top: 53px;
+        margin-top: 72px;
     }
 }
 
