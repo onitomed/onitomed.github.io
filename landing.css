@@ -912,6 +912,139 @@ button.pill {
     margin: 72px 0 96px;
 }
 
+/* Builders and users: a tangle of connections, or one each through ONITO */
+.market .choices {
+    margin: 72px 0;
+}
+
+.web {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 20px 0;
+}
+
+.web .team {
+    margin: 0;
+    text-align: center;
+}
+
+.web .team:first-child {
+    text-align: right;
+    padding-right: 24px;
+}
+
+.web .team:nth-child(3) {
+    text-align: left;
+    padding-left: 24px;
+}
+
+.web ul {
+    height: 420px;
+    display: grid;
+    grid-template-rows: repeat(5, 1fr);
+    align-items: center;
+    list-style: none;
+    font-size: 18px;
+}
+
+.web li {
+    position: relative;
+    z-index: 1;
+    padding: 0 24px 0 0;
+    text-align: right;
+}
+
+.web ul:last-child li {
+    padding: 0 0 0 24px;
+    text-align: left;
+}
+
+.web li::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: -8px;
+    width: 16px;
+    height: 16px;
+    margin-top: -8px;
+    border-radius: 50%;
+    background-color: var(--primary-color);
+}
+
+.web ul:last-child li::after {
+    right: auto;
+    left: -8px;
+    background-color: var(--dark-color);
+}
+
+.lines {
+    position: relative;
+    height: 420px;
+}
+
+.market:not(.joined) .team:nth-child(2) {
+    opacity: 0;
+}
+
+.lines > svg:first-child {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.lines path {
+    fill: none;
+    stroke: #b3c2d4;
+    stroke-width: 2px;
+    vector-effect: non-scaling-stroke;
+    clip-path: inset(0);
+    transition: clip-path 900ms 600ms var(--ease-out);
+}
+
+.lines .spokes {
+    stroke: var(--secondary-color);
+    stroke-width: 3px;
+}
+
+.market.joined .tangle, .market:not(.joined) .spokes {
+    clip-path: inset(0 50%);
+    transition: clip-path 700ms ease-in;
+}
+
+.center-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 96px;
+    margin: -48px 0 0 -48px;
+    transition: transform 500ms 450ms var(--ease-out);
+}
+
+.market:not(.joined) .center-ring {
+    transform: scale(0);
+    transition: transform 300ms ease-in;
+}
+
+.packet {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    margin: -6px 0 0 -6px;
+    border-radius: 50%;
+    background-color: var(--primary-color);
+    transition: opacity 300ms 1500ms;
+}
+
+.market:not(.joined) .packet {
+    opacity: 0;
+    transition: opacity 150ms;
+}
+
+.count {
+    margin-top: 16px;
+}
+
 .diagram {
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 2fr) minmax(0, 6fr) minmax(0, 2fr) 112px minmax(0, 2fr) minmax(0, 7fr);
@@ -1444,6 +1577,48 @@ footer {
         margin: 36px 0;
     }
 
+    .market .choices {
+        margin: 36px 0;
+    }
+
+    .web {
+        row-gap: 4px;
+    }
+
+    .web ul, .lines {
+        height: 320px;
+    }
+
+    .web ul {
+        font-size: 15px;
+    }
+
+    .web .team {
+        width: min-content;
+        margin: 0 auto;
+    }
+
+    .web .team:first-child {
+        margin-right: 0;
+    }
+
+    .web .team:nth-child(3) {
+        margin-left: 0;
+    }
+
+    .web .team:first-child, .web li {
+        padding-right: 14px;
+    }
+
+    .web .team:nth-child(3), .web ul:last-child li {
+        padding-left: 14px;
+    }
+
+    .center-ring {
+        width: 56px;
+        margin: -28px 0 0 -28px;
+    }
+
     .choices .pill {
         height: 44px;
         padding: 0 16px;
@@ -1565,8 +1740,8 @@ footer {
         fill: var(--secondary-color);
     }
 
-    .chain svg {
-        transition: none;
+    .chain svg, .lines path, .center-ring {
+        transition: none !important;
     }
 
     .pill:active {
