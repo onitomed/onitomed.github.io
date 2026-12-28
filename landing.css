@@ -275,11 +275,12 @@ main {
 }
 
 .record b {
-    width: 64px;
-    height: 64px;
+    width: 60px;
+    height: 60px;
+    margin: 2px;
     border-radius: 50%;
-    border: 7px solid var(--primary-color);
-    outline: 9px solid var(--secondary-color);
+    border: 8px solid var(--primary-color);
+    outline: 11px solid var(--secondary-color);
 }
 
 .people {
@@ -1103,12 +1104,12 @@ button.pill {
 }
 
 .logo-ring {
-    width: 72px;
-    height: 72px;
-    margin: 9px;
-    border: 8px solid var(--primary-color);
+    width: 66px;
+    height: 66px;
+    margin: 12px;
+    border: 9px solid var(--primary-color);
     border-radius: 50%;
-    outline: 10px solid var(--secondary-color);
+    outline: 13px solid var(--secondary-color);
 }
 
 .brain h3 {
