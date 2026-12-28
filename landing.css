@@ -106,6 +106,16 @@ header .pill {
     justify-self: end;
 }
 
+.login svg {
+    display: none;
+    width: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
 /* Sections */
 main {
     display: flex;
@@ -1281,8 +1291,17 @@ footer {
     }
 
     header .pill {
+        width: 44px;
         height: 44px;
-        padding: 0 22px;
+        padding: 0;
+    }
+
+    .login span {
+        display: none;
+    }
+
+    .login svg {
+        display: block;
     }
 
     nav {
