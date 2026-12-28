@@ -1007,22 +1007,6 @@ button.pill {
     transition: transform 400ms ease-in;
 }
 
-.market-text {
-    display: grid;
-    margin-top: 36px;
-    font-size: 24px;
-}
-
-.market-text span {
-    grid-area: 1 / 1;
-    text-wrap: balance;
-    transition: opacity 400ms;
-}
-
-.market.joined + .market-text span:first-child, .market:not(.joined) + .market-text span:last-child {
-    opacity: 0;
-}
-
 .diagram {
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 2fr) minmax(0, 6fr) minmax(0, 2fr) 112px minmax(0, 2fr) minmax(0, 7fr);
@@ -1597,10 +1581,6 @@ footer {
 
     .lines path {
         stroke-width: 3;
-    }
-
-    .market-text {
-        font-size: 18px;
     }
 
     .choices .pill {
