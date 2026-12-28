@@ -48,46 +48,74 @@ function choose(name, first) {
 }
 choose('Cardiology', true)
 
-// Every builder reaching every user, or everyone connecting once through ONITO
+// Lines from every builder to every user untangle into one line each through ONITO.
 const market = document.querySelector('.market')
-const states = [['TODAY', '25 separate connections'], ['WITH ONITO', '10 connections through ONITO']].map(([label, count], joined) => {
-    const button = document.createElement('button')
-    button.type = 'button'
-    button.className = 'pill pill-outline'
-    button.textContent = label
-    button.onclick = () => {
-        clearTimeout(waiting)
-        connect(joined)
-    }
-    return { button, count }
-})
-let waiting
-market.querySelector('.choices').append(...states.map(({ button }) => button))
+const lines = market.querySelector('.lines')
+const users = [...market.querySelectorAll('.users li')]
+const draw = (name) => lines.appendChild(document.createElementNS('http://www.w3.org/2000/svg', name))
+const pairs = [0, 1, 2, 3].flatMap((from) => [0, 1, 2, 3].map((to) => ({ from, to, path: draw('path') })))
+const models = [[1, 0], [3, 1], [0, 2], [2, 3]].map(([from, to]) => ({ from, to, dot: draw('circle') }))
+const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t)
+const ease = (t) => (t = Math.min(Math.max(t, 0), 1), t * t * (3 - 2 * t))
+let ends, middle, tall
 
-function connect(joined) {
-    market.classList.toggle('joined', !!joined)
-    states.forEach(({ button }, i) => button.setAttribute('aria-pressed', i == joined))
-    market.querySelector('.count').textContent = states[joined].count
+function measure() {
+    const box = lines.getBoundingClientRect()
+    ends = ['.builders', '.users'].map((side) => [...market.querySelectorAll(`${side} li svg`)].map((icon) => {
+        const { left, top, width, height } = icon.getBoundingClientRect()
+        return [left - box.left + width / 2, top - box.top + height / 2]
+    }))
+    middle = [box.width / 2, box.height / 2]
+    tall = box.height > box.width
+    models.forEach(({ dot }) => dot.setAttribute('r', tall ? 7 : 10))
 }
-connect(still ? 1 : 0)
 
-if (!still) {
-    // Models move from each builder, through ONITO, to someone who uses them.
-    const curve = (t, a, b, c, d) => (1 - t) ** 3 * a + 3 * (1 - t) ** 2 * t * b + 3 * (1 - t) * t ** 2 * c + t ** 3 * d
-    const steps = Array.from({ length: 13 }, (_, i) => i / 12)
-    ;[3, 0, 4, 1, 2].forEach((to, from) => {
-        const [start, end] = [from, to].map((row) => row * 20 + 10)
-        const packet = Object.assign(document.createElement('i'), { className: 'packet' })
-        market.querySelector('.center-ring').before(packet)
-        packet.animate([
-            ...steps.map((t) => ({ left: `${curve(t, 0, 25, 30, 50)}%`, top: `${curve(t, start, start, 50, 50)}%` })),
-            ...steps.map((t) => ({ left: `${curve(t, 50, 70, 75, 100)}%`, top: `${curve(t, 50, 50, end, end)}%` })),
-        ], { duration: 5000, delay: from * -1000, iterations: Infinity })
+// Seven points of a curve from a builder to a user: straight when t is 0, through ONITO when t is 1.
+function route(from, to, t) {
+    const [a, b] = [ends[0][from], ends[1][to]]
+    const bend = (p, k) => tall ? [mix(p, middle, k === 1 ? 1 : 0)[0], mix(p, middle, 0.55)[1]] : [mix(p, middle, 0.55)[0], mix(p, middle, k === 1 ? 1 : 0)[1]]
+    const through = [a, bend(a, 0), bend(a, 1), middle, bend(b, 1), bend(b, 0), b]
+    return through.map((point, i) => mix(mix(a, b, i / 6), point, t))
+}
+
+const shape = ([a, ...rest]) => `M${a}C${rest.slice(0, 3)}C${rest.slice(3)}`
+const along = (points, t) => {
+    const [a, b, c, d] = t < 0.5 ? points : points.slice(3)
+    const u = t < 0.5 ? t * 2 : t * 2 - 1
+    return mix(mix(mix(a, b, u), mix(b, c, u), u), mix(mix(b, c, u), mix(c, d, u), u), u)
+}
+
+function show(time) {
+    const t = ease((time - 2600) / 1400) - ease((time - 13400) / 1000)
+    market.classList.toggle('joined', time > 2600 && time < 13400)
+    pairs.forEach(({ from, to, path }) => path.setAttribute('d', shape(route(from, to, t))))
+    models.forEach(({ from, to, dot }, i) => {
+        const travelled = (time - 4600 - i * 1300) / 2600
+        const moving = travelled > 0 && travelled < 1
+        dot.style.display = moving ? '' : 'none'
+        if (moving) {
+            const [x, y] = along(route(from, to, 1), ease(travelled))
+            dot.setAttribute('cx', x)
+            dot.setAttribute('cy', y)
+        }
+        users[to].classList.toggle('served', travelled > 0.9 && time < 13400)
     })
-
-    new IntersectionObserver(([entry], observer) => {
-        if (!entry.isIntersecting) return
-        observer.disconnect()
-        waiting = setTimeout(connect, 2500, 1)
-    }, { threshold: 0.6 }).observe(market.querySelector('.web'))
 }
+
+let time = still ? 13000 : 0
+let last, frame
+const play = (now) => {
+    time = (time + Math.min(now - (last ?? now), 100)) % 14600
+    last = now
+    show(time)
+    frame = requestAnimationFrame(play)
+}
+new ResizeObserver(() => {
+    measure()
+    show(time)
+}).observe(market)
+if (!still) new IntersectionObserver(([entry]) => {
+    cancelAnimationFrame(frame)
+    last = undefined
+    if (entry.isIntersecting) frame = requestAnimationFrame(play)
+}, { threshold: 0.35 }).observe(market)
