@@ -1291,9 +1291,8 @@ footer {
     }
 
     header .pill {
-        width: 44px;
         height: 44px;
-        padding: 0;
+        padding: 0 22px;
     }
 
     .login span {
